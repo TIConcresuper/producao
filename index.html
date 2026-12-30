@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Assertividade da programação</title>
-<meta name="claude:search" content="Ferramenta em português que importa a planilha DADOS (Excel ou CSV) de programação x produção, pede um título e calcula sozinha as diferenças em minutos, a aderência à programação (5 min) e o índice de pontualidade (15 min). Visual verde, amarelo e cinza concreto, com indicadores, tabela pesquisável e download de um Excel com as abas dados, Diferenças e Totais.">
+<meta name="claude:search" content="Ferramenta em português que importa a planilha de programação x produção (Excel ou CSV) direto do ERP, remove linhas vazias e cabeçalhos repetidos, pede um título e calcula sozinha as diferenças em minutos, a aderência à programação (5 min) e o índice de pontualidade (15 min). Visual verde, amarelo e cinza concreto, com indicadores, tabela pesquisável e download de um Excel com as abas dados, Diferenças e Totais.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon-32.png">
@@ -21,7 +21,7 @@
 <main class="page">
   <!-- Importação -->
   <section class="card" id="drop">
-    <div class="grow"><h2 id="st">Importe a planilha “dados”</h2><p class="muted" id="sub" aria-live="polite">Arraste o arquivo para cá ou escolha no computador (.xlsx, .xls ou .csv).</p></div>
+    <div class="grow"><h2 id="st">Importe a planilha do ERP</h2><p class="muted" id="sub" aria-live="polite">Use o arquivo do jeito que saiu do ERP, sem formatar. Arraste para cá ou clique em Importar planilha.</p></div>
     <div class="row">
       <input class="sr" type="file" id="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv"><label class="btn amar" for="file">Importar planilha</label>
       <button id="down" class="pri" type="button" hidden>Baixar Excel</button>

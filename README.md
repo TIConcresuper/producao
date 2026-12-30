@@ -1,6 +1,6 @@
 # Assertividade: programação x produção
 
-Página que importa a planilha "dados", calcula as diferenças em minutos e os totais (aderência à programação e índice de pontualidade) e gera um Excel com as abas dados, Diferenças e Totais.
+Página que importa a planilha do ERP (RFNF212), remove as linhas vazias e os cabeçalhos repetidos, calcula as diferenças em minutos e os totais (aderência à programação e índice de pontualidade) e gera um Excel com as abas dados, Diferenças e Totais.
 
 Não tem servidor nem banco de dados: tudo roda no navegador de quem abre a página, e a planilha importada não é enviada para lugar nenhum.
 
@@ -37,7 +37,7 @@ A página publicada se atualiza sozinha em alguns minutos. Se não mudar, use Ct
 |---|---|
 | `index.html` | Estrutura e textos da página |
 | `css/estilo.css` | Cores, fontes e layout (as cores ficam no começo do arquivo) |
-| `js/calculo.js` | Leitura da planilha e cálculos. Os limites de 5 e 15 minutos estão nas primeiras linhas |
+| `js/calculo.js` | Leitura da planilha, limpeza das linhas repetidas do ERP e cálculos. Os limites de 5 e 15 minutos estão nas primeiras linhas |
 | `js/exportar.js` | Montagem do Excel baixado |
 | `js/app.js` | Botões, janela do título, tabela e tema |
 | `js/lib/` | Bibliotecas prontas (SheetJS 0.18.5 e ExcelJS 4.4.0). Não editar |

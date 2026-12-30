@@ -4,9 +4,10 @@ const letra = i => XLSX.utils.encode_col(i);
 const fundo = c => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: c } });
 const fonte = (size, cor = COR.txt, bold = false, extra) => ({ name: 'Segoe UI', size, color: { argb: cor }, bold, ...extra });
 
-// Aba "dados": mantém o arquivo original; .xls e .csv são recriados célula a célula.
+// Aba "dados": um arquivo já limpo mantém a formatação original.
+// Quando houve linhas removidas (arquivo direto do ERP), a aba é recriada, limpa e formatada.
 async function abaDados(cur) {
-  if (/\.xls[xm]$/i.test(cur.nome)) {
+  if (!cur.removidas && /\.xls[xm]$/i.test(cur.nome)) {
     try {
       const wb = new ExcelJS.Workbook();
       await wb.xlsx.load(cur.buf);
@@ -20,17 +21,25 @@ async function abaDados(cur) {
       }
     } catch (e) { console.warn('Recriando a aba dados', e); }
   }
-  const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('dados');
-  for (const k in cur.ws) {
-    const c = cur.ws[k];
-    if (k[0] === '!' || c.v == null) continue;
-    const { r, c: x } = XLSX.utils.decode_cell(k), d = ws.getCell(r + 1, x + 1);
+  const { grade, col, cab } = cur, wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet('dados', { views: [{ state: 'frozen', ySplit: cab }] });
+  grade.forEach((r, i) => r.forEach((c, j) => {
+    if (vazio(c?.v) || (i === cab - 2 && norm(c.v).startsWith('dados '))) return;
+    const d = ws.getCell(i + 1, j + 1);
     d.value = c.v;
-    d.font = { name: 'Arial', size: 8, bold: r < cur.cab };
+    d.font = { name: 'Arial', size: i === 0 && cab > 1 ? 14 : 8, bold: i < cab };
+    d.alignment = { horizontal: 'left' };
     if (c.z && c.z !== 'General') d.numFmt = c.z;
-  }
-  (cur.ws['!merges'] || []).forEach(m => ws.mergeCells(m.s.r + 1, m.s.c + 1, m.e.r + 1, m.e.c + 1));
-  ws.columns.forEach(c => { c.width = 12; });
+  }));
+  // "Dados Programação" e "Dados Realizado" ficam em cima das próprias colunas
+  if (cab > 1) [['Dados Programação', col.prog], ['Dados Realizado', col.real]].forEach(([texto, c]) => {
+    const x = ws.getCell(cab - 1, c[0] + 1);
+    x.value = texto; x.font = { name: 'Arial', size: 8, bold: true }; x.alignment = { horizontal: 'left' };
+    if (c[4] - c[0] === 4) ws.mergeCells(cab - 1, c[0] + 1, cab - 1, c[4] + 1);
+  });
+  grade[cab - 1].forEach((c, j) => { ws.getColumn(j + 1).width = Math.max(6.5, String(c?.v ?? '').length + 2.5); });
+  if (col.data >= 0) ws.getColumn(col.data + 1).width = 13.7;
+  ws.autoFilter = { from: { row: cab, column: 1 }, to: { row: grade.length, column: grade[cab - 1].length } };
   return wb;
 }
 
@@ -51,7 +60,7 @@ function abaDiferencas(wb, cur) {
     const r = k + 4, ref = i => `dados!${letra(i)}${c.linha}`;
     const id = [[col.pedido, c.pedido], [col.rps, c.rps], [col.data, c.data]].map(([i, v]) => {
       if (i < 0) return null;
-      const bruto = cur.ws[letra(i) + c.linha]?.v;
+      const bruto = cur.grade[c.linha - 1][i]?.v;
       return bruto == null ? null : { formula: ref(i), result: bruto };
     });
     const dif = c.dif.map((v, i) => { const p = ref(col.prog[i]), q = ref(col.real[i]); return { formula: `IF(OR(${p}="",${q}=""),"",IFERROR(ROUND((${q}-${p})*1440,0),""))`, result: v ?? '' }; });

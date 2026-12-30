@@ -29,10 +29,11 @@
       pedirTitulo({ nome: arq.name, buf, ...lerPlanilha(buf, arq.name) });
     } catch (x) { erro(x.message + (cur ? ' Os números abaixo continuam sendo os da importação anterior.' : '')); }
   }
+  const resumo = p => `${num(p.linhas.length)} cargas` + (p.removidas ? `. ${num(p.removidas)} linhas vazias ou de cabeçalho repetido foram removidas.` : '');
   function pedirTitulo(p) {
     espera = p;
     $('dt').textContent = p.editar ? 'Editar título' : 'Dê um título a esta importação';
-    $('tn').textContent = `${p.nome}, ${num(p.linhas.length)} cargas`;
+    $('tn').textContent = `${p.nome}: ${resumo(p)}`;
     $('ts').textContent = p.editar ? 'Salvar título' : 'Concluir importação';
     $('ti').value = p.titulo || ''; $('te').hidden = true;
     if (!$('dlg').open) $('dlg').showModal();
@@ -52,7 +53,7 @@
   function mostrar(p) {
     cur = { ...p, ...calcular(p.linhas) }; pag = 0; ordem = { c: 0, d: 1 }; $('q').value = ''; $('flt').value = 'all'; erro('');
     $('st').textContent = cur.titulo;
-    $('sub').textContent = cur.exemplo ? 'Importe a sua planilha para ver os números reais.' : `${cur.nome}, ${num(cur.n)} cargas`;
+    $('sub').textContent = cur.exemplo ? 'Importe a sua planilha para ver os números reais.' : `${cur.nome}: ${resumo(cur)}`;
     $('empty').hidden = $('demo').hidden = true; $('res').hidden = $('clear').hidden = false;
     $('ren').hidden = !!cur.exemplo; botaoBaixar();
     const [a, p2] = cur.blocos;

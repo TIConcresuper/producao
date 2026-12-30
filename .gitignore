@@ -1,0 +1,6 @@
+# Planilhas com dados reais nunca vão para o GitHub
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv

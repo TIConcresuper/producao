@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assertividade da programação</title>
+<meta name="claude:search" content="Ferramenta em português que importa a planilha DADOS (Excel ou CSV) de programação x produção, pede um título e calcula sozinha as diferenças em minutos, a aderência à programação (5 min) e o índice de pontualidade (15 min). Visual verde, amarelo e cinza concreto, com indicadores, tabela pesquisável e download de um Excel com as abas dados, Diferenças e Totais.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- Topo amarelo -->
+<header class="topo"><div class="in">
+  <img src="img/emblema.png" alt="Concresuper" width="40" height="40">
+  <h1>Assertividade <small>Programação x produção</small></h1>
+  <button class="bi" id="tema" type="button" title="Alternar tema claro e escuro" aria-label="Alternar tema claro e escuro"></button>
+</div></header>
+
+<main class="page">
+  <!-- Importação -->
+  <section class="card" id="drop">
+    <div class="grow"><h2 id="st">Importe a planilha “dados”</h2><p class="muted" id="sub" aria-live="polite">Arraste o arquivo para cá ou escolha no computador (.xlsx, .xls ou .csv).</p></div>
+    <div class="row">
+      <input class="sr" type="file" id="file" accept=".xlsx,.xls,.xlsm,.xlsb,.csv"><label class="btn amar" for="file">Importar planilha</label>
+      <button id="down" class="pri" type="button" hidden>Baixar Excel</button>
+      <button id="ren" type="button" hidden>Editar título</button>
+      <button id="demo" type="button">Ver exemplo</button>
+      <button id="clear" class="perigo" type="button" hidden>Limpar</button>
+    </div>
+  </section>
+  <div class="err" id="err" role="alert" hidden></div>
+
+  <!-- Tela inicial, antes de importar -->
+  <section class="hero" id="empty"><div>
+    <div class="bar"></div>
+    <h2>Da programação à obra, minuto a minuto</h2>
+    <p>Importe a planilha e veja na hora a aderência à programação, o índice de pontualidade e a diferença de cada carga.</p>
+  </div></section>
+
+  <div id="res" hidden>
+    <!-- Indicadores -->
+    <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+    <!-- Totais -->
+    <section class="g2" id="two" aria-label="Totais"></section>
+    <!-- Diferenças -->
+    <section class="card" id="dif">
+      <h2>Diferenças</h2>
+      <p class="muted">Em minutos, realizado menos programado. Positivo é atraso, negativo é adiantamento e “–” indica falta de um dos horários. Em vermelho, início acima de 5 min e chegada na obra acima de 15 min.</p>
+      <div class="filters">
+        <div><label for="q">Buscar</label><input id="q" type="search" placeholder="Pedido, RPS ou data"></div>
+        <div><label for="flt">Mostrar</label><select id="flt">
+          <option value="all">Todas as cargas</option><option value="a1">Início até 5 min</option><option value="a0">Início acima de 5 min</option>
+          <option value="p1">Chegada na obra até 15 min</option><option value="p0">Chegada na obra acima de 15 min</option>
+          <option value="nd">Sem algum horário</option><option value="sus">Horários a conferir</option></select></div>
+      </div>
+      <div class="tbl-w" tabindex="0" role="region" aria-label="Tabela de diferenças"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="pager"><span id="pi"></span><button id="prev" type="button">Anterior</button><button id="next" type="button">Próxima</button></div>
+    </section>
+  </div>
+</main>
+
+<!-- Janela do título -->
+<dialog id="dlg" aria-labelledby="dt"><form id="tf" novalidate>
+  <h2 id="dt"></h2><p class="muted" id="tn"></p>
+  <label for="ti">Título (obrigatório)</label>
+  <input id="ti" maxlength="80" autocomplete="off" placeholder="Ex.: Assertividade de dezembro" aria-describedby="te">
+  <p class="falta" id="te" role="alert" hidden>Digite um título para continuar.</p>
+  <div class="row fim"><button type="button" id="tc">Cancelar</button><button class="pri" id="ts"></button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/lib/xlsx.full.min.js" defer></script>
+<script src="js/lib/exceljs.min.js" defer></script>
+<script src="js/calculo.js" defer></script>
+<script src="js/exportar.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
